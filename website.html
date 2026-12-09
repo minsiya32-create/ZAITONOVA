@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZaitoonKids</title>
+
+<style>
+:root {
+    --purple: #7956c9;
+    --pink: #7956c9;
+    --bg: #7956c9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: #333;
+}
+
+header {
+    background: linear-gradient(120deg,#ff80b5,#a58af5);
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+header img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+}
+
+header h1 {
+    margin: 8px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: white;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+button {
+    border: 0;
+    border-radius: 12px;
+    padding: 11px 15px;
+    background: var(--purple);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 3px;
+}
+
+nav button {
+    background: #ffe1ef;
+    color: #763d76;
+}
+
+button:hover {
+    opacity: .8;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+h2 {
+    color: #7956c9;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin: 7px 0 13px;
+    font: inherit;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+    gap: 14px;
+}
+
+.card, .game-card {
+    background: #fff0f7;
+    padding: 18px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.game-card {
+    background: #fff7dc;
+}
+
+/* UPDATED SCHOOL GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+.gallery img {
+    width: 300px;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000020;
+}
+
+/* MOBILE IMAGE SIZE */
+@media (max-width: 600px) {
+    .gallery img {
+        width: 100%;
+        height: 200px;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #f4dff0;
+}
+
+#admin {
+    border: 3px solid #a58af5;
+}
+
+.feedback {
+    font-weight: bold;
+    color: var(--purple);
+    min-height: 24px;
+}
+
+.small {
+    font-size: 13px;
+    color: #777;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 22px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img id="logo" alt="ZaitoonKids logo">
+<h1 id="schoolName">🌟 ZaitoonKids 🌟</h1>
+<h3>Here Light Is Extra Bright!</h3>
+<p id="schoolEmail">zaitoonkids@gmail.com</p>
+</header>
+
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('students')">🎓 Student ID</button>
+<button onclick="show('gallery')">📸 School Images</button>
+<button onclick="show('events')">🎉 Events & Special Days</button>
+<button onclick="show('games')">🎮 Games</button>
+<button onclick="show('about')">💖 About Us</button>
+<button onclick="show('login')">🔐 Admin Login</button>
+</nav>
+
+<main>
+
+<section id="home">
+<h2>🌈 Welcome to ZaitoonKids!</h2>
+<h3>Here Light Is Extra Bright!</h3>
+<p>Welcome to our happy learning world! A place where children learn, play, explore, discover their talents and shine.</p>
+
+<div class="grid">
+<div class="card"><h1>📚</h1><h3>Learning</h3><p>Learn something new every day.</p></div>
+<div class="card"><h1>🎨</h1><h3>Creativity</h3><p>Explore your imagination.</p></div>
+<div class="card"><h1>🎉</h1><h3>Celebrations</h3><p>Enjoy our school events.</p></div>
+<div class="card"><h1>🎮</h1><h3>Fun Games</h3><p>Play and learn together.</p></div>
+<div class="card"><h1>🏆</h1><h3>Achievements</h3><p>Celebrate every success.</p></div>
+<div class="card"><h1>🌟</h1><h3>Talents</h3><p>Let every child shine.</p></div>
+<div class="card"><h1>🖥️</h1><h3>Lab </h3><p>Let every child study in online.</p></div>
+</div>
+</section>
+
+<section id="students" class="hidden">
+<h2>🎓 Student ID Search</h2>
+<p>Enter your admission number to find student information.</p>
+<input id="searchAdmission" placeholder="Enter admission number">
+<button onclick="searchStudent()">Search Student</button>
+<div id="studentResult"></div>
+</section>
+
+<section id="gallery" class="hidden">
+<h2>📸 School Photo Gallery</h2>
+<p>Choose your favourite school album!</p>
+<div id="albumButtons" class="grid"></div>
+<div id="albumPhotos" class="gallery"></div>
+</section>
+
+<section id="events" class="hidden">
+<h2>🎉 Events & Special Days</h2>
+<p>Celebrating our talents, achievements and beautiful memories!</p>
+
+<div class="grid">
+<div class="card"><h1>👑</h1><h3>Investiture Ceremony</h3><p>Welcoming our head boy, head girl and student leaders.</p></div>
+<div class="card"><h1>🇮🇳</h1><h3>Independence Day</h3><p>Celebrating freedom and remembering our heroes.</p></div>
+<div class="card"><h1>🇮🇳</h1><h3>Republic Day</h3><p>Celebrating our Constitution and country.</p></div>
+<div class="card"><h1>🎈</h1><h3>Children's Day</h3><p>A day full of happiness, games and fun.</p></div>
+<div class="card"><h1>🎭</h1><h3>Annual Day</h3><p>Celebrating student talents and achievements.</p></div>
+<div class="card"><h1>🏆</h1><h3>Sports Day</h3><p>A day of teamwork and sportsmanship.</p></div>
+<div class="card"><h1>🌙</h1><h3>Eid Celebrations</h3><p>Sharing happiness, kindness and togetherness.</p></div>
+<div class="card"><h1>🌳</h1><h3>Environment Day</h3><p>Protecting our beautiful planet.</p></div>
+<div class="card"><h1>📚</h1><h3>Reading Day</h3><p>Celebrating books, stories and knowledge.</p></div>
+<div class="card"><h1>👩‍🏫</h1><h3>Teachers' Day</h3><p>Thanking our wonderful teachers.</p></div>
+<div class="card"><h1>🎨</h1><h3>Arts Day</h3><p>Showing creativity and imagination.</p></div>
+<div class="card"><h1>🔬</h1><h3>Science Day</h3><p>Discovering the wonders of science.</p></div>
+</div>
+
+<hr>
+<h2>🌟 Other Special Days</h2>
+<div id="customEvents" class="grid"></div>
+</section>
+
+<section id="games" class="hidden">
+<h2>🎮 ZaitoonKids Learning Games</h2>
+<p>Choose your age group to find games suitable for you!</p>
+
+<label>Choose Your Age</label>
+<select id="ageGroup" onchange="changeAgeGames()">
+<option value="">Select your age</option>
+<option value="3-5">3–5 Years</option>
+<option value="6-8">6–8 Years</option>
+<option value="9-12">9–12 Years</option>
+</select>
+
+<div id="ageGameArea" class="grid">
+<div class="card">🌟 Choose your age to start playing!</div>
+</div>
+</section>
+
+<section id="about" class="hidden">
+<h2>💖 About ZaitoonKids</h2>
+<p>ZaitoonKids is a happy place for children to learn, grow, discover their talents and create beautiful memories.</p>
+<h3>Our Slogan</h3>
+<h2>✨ Our Light Is Extra Bright! ✨</h2>
+<p>Contact: <span id="aboutEmail">School Email</span></p>
+</section>
+
+<section id="login" class="hidden">
+<h2>🔐 Admin Login</h2>
+<label>Username</label>
+<input id="username" placeholder="Admin username">
+<label>Password</label>
+<input id="password" type="password" placeholder="Admin password">
+<button onclick="login()">Login</button>
+<p id="loginMessage"></p>
+</section>
+
+<section id="admin" class="hidden">
+<h2>⚙️ Admin Dashboard</h2>
+<p>Welcome, Administrator!</p>
+<button onclick="logout()">Logout</button>
+
+<hr>
+<h3>🏫 Website Settings</h3>
+<label>Website Name</label>
+<input id="newName" placeholder="ZaitoonKids">
+<label>School Gmail</label>
+<input id="newEmail" type="email" placeholder="school@gmail.com">
+<label>Background Colour</label>
+<input id="newBackground" type="color" value="#fff5fa">
+<label>Upload Background Image</label>
+<input id="backgroundFile" type="file" accept="image/*">
+<label>Upload School Logo</label>
+<input id="logoFile" type="file" accept="image/*">
+<button onclick="saveSettings()">Save Website Settings</button>
+
+<hr>
+<h3>🎓 Add Student</h3>
+<input id="admission" placeholder="Admission Number">
+<input id="studentName" placeholder="Student Name">
+<input id="studentClass" placeholder="Class">
+<input id="studentAge" type="number" placeholder="Age">
+<input id="studentGuardian" placeholder="Parent / Guardian Name">
+<input id="studentContact" placeholder="Parent Contact">
+<button onclick="addStudent()">Add Student</button>
+<h3>Student Records</h3>
+<div id="studentList"></div>
+
+<hr>
+<h3>📸 Upload School Photos</h3>
+<label>Select Photo Folder</label>
+<select id="photoAlbum">
+<option>Children's Day</option>
+<option>Annual Day</option>
+<option>Investiture Ceremony</option>
+<option>Sports Day</option>
+<option>Independence Day</option>
+<option>Republic Day</option>
+<option>Eid Celebrations</option>
+<option>School Activities</option>
+<option>Classroom Memories</option>
+<option>Arts Day</option>
+</select>
+<input id="photoFiles" type="file" accept="image/*" multiple>
+<button onclick="uploadPhotos()">Upload Photos</button>
+<div id="adminPhotos"></div>
+
+<hr>
+<h3>🎉 Add Special Day or Event</h3>
+<input id="eventTitle" placeholder="Event name">
+<textarea id="eventDescription" placeholder="Write event description"></textarea>
+<label>Event Date</label>
+<input id="eventDate" type="date">
+<button onclick="addEvent()">Add Special Day</button>
+<h3>Manage Added Events</h3>
+<div id="adminEventList"></div>
+</section>
+
+</main>
+
+<footer>
+<h2>🌟 ZaitoonKids 🌟</h2>
+<p>Our Light Is Extra Bright!</p>
+<p>Made with love for little learners 💖</p>
+</footer>
+
+<script>
+// LOCAL DEMO STORAGE ONLY.
+// Do not use this demo for confidential student records.
+
+const $ = id => document.getElementById(id);
+
+function get(key, def) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) ?? def;
+    } catch(e) {
+        return def;
+    }
+}
+
+function put(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+    } catch(e) {
+        alert("Browser storage is full. Please use smaller images or a real cloud database.");
+        return false;
+    }
+}
+
+let students = get("zk_students", []);
+let photos = get("zk_photos", {});
+let specialEvents = get("zk_events", []);
+
+let settings = get("zk_settings", {
+    name: "ZaitoonKids",
+    email: "School Email",
+    bg: "#fff5fa",
+    logo: "",
+    background: ""
+});
+
+let admin = false;
+
+function show(id) {
+    document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+    $(id).classList.remove("hidden");
+
+    if(id === "gallery") renderAlbums();
+
+    if(id === "admin") {
+        if(!admin) {
+            show("login");
+            return;
+        }
+        renderStudents();
+        renderAdminPhotos();
+        renderEvents();
+    }
+
+    if(id === "events") renderEvents();
+}
+
+function escapeHTML(s) {
+    return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[c]));
+}
+
+// WEBSITE SETTINGS
+
+function applySettings() {
+    $("schoolName").textContent = "🌟 " + settings.name + " 🌟";
+    document.title = settings.name;
+    $("schoolEmail").textContent = settings.email;
+    $("aboutEmail").textContent = settings.email;
+    $("logo").src = settings.logo || "";
+
+    document.body.style.background = settings.background
+        ? `url("${settings.background}") center/cover fixed`
+        : settings.bg;
+
+    if($("newName")) {
+        $("newName").value = settings.name;
+        $("newEmail").value = settings.email;
+        $("newBackground").value = settings.bg;
+    }
+}
+
+applySettings();
+
+function adminCheck() {
+    if(!admin) {
+        alert("Please login as administrator.");
+        return false;
+    }
+    return true;
+}
+
+function readImage(file) {
+    return new Promise((resolve, reject) => {
+        let reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+async function saveSettings() {
+    if(!adminCheck()) return;
+
+    settings.name = $("newName").value.trim() || "ZaitoonKids";
+    settings.email = $("newEmail").value.trim();
+    settings.bg = $("newBackground").value;
+
+    if($("logoFile").files[0])
+        settings.logo = await readImage($("logoFile").files[0]);
+
+    if($("backgroundFile").files[0])
+        settings.background = await readImage($("backgroundFile").files[0]);
+
+    if(put("zk_settings", settings)) {
+        applySettings();
+        alert("Website settings saved!");
+    }
+}
+
+// ADMIN LOGIN
+// Demo credentials only. Not secure for a real website.
+
+function login() {
+    if($("username").value === "zaitoon@123" &&
+       $("password").value === "zaitoonkids") {
+
+        admin = true;
+        $("admin").classList.remove("hidden");
+        $("loginMessage").textContent = "Login successful!";
+        renderStudents();
+        renderAdminPhotos();
+        renderEvents();
+
+    } else {
+        $("loginMessage").textContent = "Incorrect username or password.";
+    }
+}
+
+function logout() {
+    admin = false;
+    $("admin").classList.add("hidden");
+    $("username").value = "";
+    $("password").value = "";
+    show("home");
+}
+
+// STUDENTS
+
+function addStudent() {
+    if(!adminCheck()) return;
+
+    let id = $("admission").value.trim();
+    let name = $("studentName").value.trim();
+
+    if(!id || !name) {
+        alert("Enter admission number and student name.");
+        return;
+    }
+
+    if(students.some(s => s.id === id)) {
+        alert("Admission number already exists.");
+        return;
+    }
+
+    students.push({
+        id,
+        name,
+        cls: $("studentClass").value,
+        age: $("studentAge").value,
+        guardian: $("studentGuardian").value,
+        contact: $("studentContact").value
+    });
+
+    if(!put("zk_students", students)) {
+        students.pop();
+        return;
+    }
+
+    ["admission","studentName","studentClass","studentAge","studentGuardian","studentContact"]
+        .forEach(x => $(x).value = "");
+
+    renderStudents();
+    alert("Student added successfully!");
+}
+
+function searchStudent() {
+    let id = $("searchAdmission").value.trim();
+    let s = students.find(x => x.id === id);
+
+    if(!s) {
+        $("studentResult").textContent = "Student not found.";
+        return;
+    }
+
+    $("studentResult").innerHTML = `
+    <div class="card">
+        <h2>🎓 Student Information</h2>
+        <p>Admission Number: ${escapeHTML(s.id)}</p>
+        <p>Name: ${escapeHTML(s.name)}</p>
+        <p>Class: ${escapeHTML(s.cls)}</p>
+        <p>Age: ${escapeHTML(s.age)}</p>
+    </div>`;
+}
+
+function renderStudents() {
+    $("studentList").innerHTML = students.map((s,i) => `
+    <div class="card">
+        <b>${escapeHTML(s.name)}</b>
+        <p>${escapeHTML(s.id)} · ${escapeHTML(s.cls)}</p>
+        <button onclick="deleteStudent(${i})">Delete</button>
+    </div>`).join("") || "No students added.";
+}
+
+function deleteStudent(i) {
+    if(!adminCheck() || !confirm("Delete student?")) return;
+    students.splice(i,1);
+    put("zk_students", students);
+    renderStudents();
+}
+
+// SCHOOL PHOTO GALLERY
+
+async function uploadPhotos() {
+    if(!adminCheck()) return;
+
+    let files = [...$("photoFiles").files];
+
+    if(!files.length) {
+        alert("Choose photos first.");
+        return;
+    }
+
+    let album = $("photoAlbum").value;
+    photos[album] = photos[album] || [];
+
+    try {
+        for(let file of files) {
+            if(!file.type.startsWith("image/")) continue;
+
+            if(file.size > 800 * 1024) {
+                alert(file.name + " is too large. Please choose an image under 800 KB.");
+                continue;
+            }
+
+            photos[album].push({
+                name: file.name,
+                data: await readImage(file)
+            });
+        }
+
+        if(put("zk_photos", photos)) {
+            $("photoFiles").value = "";
+            renderAdminPhotos();
+            renderAlbums();
+            alert("Photos uploaded!");
+        }
+    } catch(e) {
+        alert("Could not upload photos.");
+    }
+}
+
+function renderAlbums() {
+    let names = [
+        "Children's Day",
+        "Annual Day",
+        "Investiture Ceremony",
+        "Sports Day",
+        "Independence Day",
+        "Republic Day",
+        "Eid Celebrations",
+        "School Activities",
+        "Classroom Memories",
+        "Arts Day"
+    ];
+
+    $("albumButtons").innerHTML = names.map((n,i) => `
+        <button onclick="openAlbum(${i})">
+            ${n} (${(photos[n] || []).length})
+        </button>
+    `).join("");
+
+    $("albumPhotos").innerHTML = "<p>Select an album above.</p>";
+}
+
+function openAlbum(i) {
+    let names = [
+        "Children's Day",
+        "Annual Day",
+        "Investiture Ceremony",
+        "Sports Day",
+        "Independence Day",
+        "Republic Day",
+        "Eid Celebrations",
+        "School Activities",
+        "Classroom Memories",
+        "Arts Day"
+    ];
+
+    let items = photos[names[i]] || [];
+
+    $("albumPhotos").innerHTML = items.map(p => `
+        <div>
+            <img src="${p.data}" alt="${escapeHTML(p.name)}">
+            <p>${escapeHTML(p.name)}</p>
+        </div>
+    `).join("") || "<p>No photos in this album yet.</p>";
+}
+
+function renderAdminPhotos() {
+    $("adminPhotos").innerHTML = Object.entries(photos).map(([album,items]) => `
+        <div class="card">
+            <b>${escapeHTML(album)}</b>
+            <p>${items.length} photos</p>
+            <button onclick="deleteAlbum('${album.replace(/'/g,"\\'")}')">
+                Delete Album Photos
+            </button>
+        </div>
+    `).join("");
+}
+
+function deleteAlbum(name) {
+    if(!adminCheck() || !confirm("Delete all photos in this album?")) return;
+    delete photos[name];
+    put("zk_photos", photos);
+    renderAdminPhotos();
+    renderAlbums();
+}
+
+// SPECIAL DAYS AND EVENTS
+
+function addEvent() {
+    if(!adminCheck()) return;
+
+    let title = $("eventTitle").value.trim();
+    let description = $("eventDescription").value.trim();
+    let date = $("eventDate").value;
+
+    if(!title || !description) {
+        alert("Enter event name and description.");
+        return;
+    }
+
+    specialEvents.push({title, description, date});
+
+    if(!put("zk_events", specialEvents)) {
+        specialEvents.pop();
+        return;
+    }
+
+    $("eventTitle").value = "";
+    $("eventDescription").value = "";
+    $("eventDate").value = "";
+
+    renderEvents();
+    alert("Special day added!");
+}
+
+function renderEvents() {
+    $("customEvents").innerHTML = specialEvents.map(e => `
+        <div class="card">
+            <h3>🌟 ${escapeHTML(e.title)}</h3>
+            <p>${escapeHTML(e.description)}</p>
+            <p>📅 ${escapeHTML(e.date || "Date to be announced")}</p>
+        </div>
+    `).join("") || "<p>No additional events yet.</p>";
+
+    $("adminEventList").innerHTML = specialEvents.map((e,i) => `
+        <div class="card">
+            <h3>${escapeHTML(e.title)}</h3>
+            <p>${escapeHTML(e.date)}</p>
+            <button onclick="deleteEvent(${i})">Delete Event</button>
+        </div>
+    `).join("");
+}
+
+function deleteEvent(i) {
+    if(!adminCheck() || !confirm("Delete this event?")) return;
+    specialEvents.splice(i,1);
+    put("zk_events", specialEvents);
+    renderEvents();
+}
+
+// AGE-WISE GAMES
+
+let answer = 0;
+let wordAnswer = "";
+let countAnswer = 0;
+let memoryFirst = null;
+let memoryLock = false;
+let memoryMatches = 0;
+let additionAnswer = 0;
+
+function changeAgeGames() {
+    let age = $("ageGroup").value;
+    let area = $("ageGameArea");
+
+    if(age === "3-5") {
+        area.innerHTML = `
+        <div class="game-card">
+            <h3>⭐ Count the Stars</h3>
+            <p>How many stars?</p>
+            <p id="countStars" style="font-size:35px"></p>
+            <div id="countChoices"></div>
+            <p id="countFeedback" class="feedback"></p>
+            <button onclick="newCountingGame()">Next Question</button>
+        </div>
+
+        <div class="game-card">
+            <h3>🔤 Find the Letter</h3>
+            <p>Tap the letter A.</p>
+            <button onclick="letterCheck('A')">A</button>
+            <button onclick="letterCheck('B')">B</button>
+            <button onclick="letterCheck('C')">C</button>
+            <p id="letterFeedback" class="feedback"></p>
+        </div>
+
+        <div class="game-card">
+            <h3>🎨 Colour Finder</h3>
+            <p>What colour is grass?</p>
+            <button onclick="colourCheck('Green')">🟢 Green</button>
+            <button onclick="colourCheck('Red')">🔴 Red</button>
+            <button onclick="colourCheck('Blue')">🔵 Blue</button>
+            <p id="colourFeedback" class="feedback"></p>
+        </div>`;
+
+        newCountingGame();
+    }
+
+    else if(age === "6-8") {
+        area.innerHTML = `
+        <div class="game-card">
+            <h3>➕ Maths Challenge</h3>
+            <p id="youngQuestion"></p>
+            <input id="youngAnswer" type="number" placeholder="Your answer">
+            <button onclick="checkYoung()">Check</button>
+            <p id="youngFeedback" class="feedback"></p>
+            <button onclick="newYoung()">Next</button>
+        </div>
+
+        <div class="game-card">
+            <h3>🔠 Word Builder</h3>
+            <p>Unscramble this word:</p>
+            <h2 id="wordPuzzle"></h2>
+            <input id="wordInput" placeholder="Type the word">
+            <button onclick="checkWord()">Check</button>
+            <p id="wordFeedback" class="feedback"></p>
+            <button onclick="newWord()">Another Word</button>
+        </div>
+
+        <div class="game-card">
+            <h3>🧠 Memory Match</h3>
+            <p>Find matching pairs!</p>
+            <div id="ageMemory" class="grid"></div>
+            <p id="memoryFeedback" class="feedback"></p>
+            <button onclick="startMemory()">Restart</button>
+        </div>`;
+
+        newYoung();
+        newWord();
+        startMemory();
+    }
+
+    else if(age === "9-12") {
+        area.innerHTML = `
+        <div class="game-card">
+            <h3>✖️ Maths Master</h3>
+            <p id="olderQuestion"></p>
+            <input id="olderAnswer" type="number" placeholder="Your answer">
+            <button onclick="checkOlder()">Check</button>
+            <p id="olderFeedback" class="feedback"></p>
+            <button onclick="newOlder()">Next Question</button>
+        </div>
+
+        <div class="game-card">
+            <h3>🔬 Science Quiz</h3>
+            <p>Which part of a plant takes in water?</p>
+            <button onclick="scienceCheck('Roots')">Roots</button>
+            <button onclick="scienceCheck('Leaves')">Leaves</button>
+            <button onclick="scienceCheck('Flowers')">Flowers</button>
+            <p id="scienceFeedback" class="feedback"></p>
+        </div>
+
+        <div class="game-card">
+            <h3>🌍 General Knowledge</h3>
+            <p>Which planet is called the Red Planet?</p>
+            <button onclick="gkCheck('Mars')">Mars</button>
+            <button onclick="gkCheck('Earth')">Earth</button>
+            <button onclick="gkCheck('Venus')">Venus</button>
+            <p id="gkFeedback" class="feedback"></p>
+        </div>
+
+        <div class="game-card">
+            <h3>🧮 Quick Addition</h3>
+            <p id="additionQuestion"></p>
+            <input id="additionAnswer" type="number" placeholder="Your answer">
+            <button onclick="checkAddition()">Check</button>
+            <p id="additionFeedback" class="feedback"></p>
+            <button onclick="newAddition()">Next</button>
+        </div>`;
+
+        newOlder();
+        newAddition();
+    }
+
+    else {
+        area.innerHTML = '<div class="card">🌟 Please select an age group!</div>';
+    }
+}
+
+// AGES 3-5
+
+function newCountingGame() {
+    countAnswer = Math.floor(Math.random()*5)+1;
+    $("countStars").textContent = "⭐".repeat(countAnswer);
+
+    let choices = [countAnswer];
+
+    while(choices.length < 3) {
+        let n = Math.floor(Math.random()*5)+1;
+        if(!choices.includes(n)) choices.push(n);
+    }
+
+    $("countChoices").innerHTML = choices.sort(() => Math.random()-.5)
+        .map(n => `<button onclick="countCheck(${n})">${n}</button>`)
+        .join("");
+
+    $("countFeedback").textContent = "";
+}
+
+function countCheck(n) {
+    $("countFeedback").textContent =
+        n === countAnswer ? "🎉 Excellent counting!" : "Try again!";
+}
+
+function letterCheck(x) {
+    $("letterFeedback").textContent =
+        x === "A" ? "🌟 Well done!" : "Try again!";
+}
+
+function colourCheck(x) {
+    $("colourFeedback").textContent =
+        x === "Green" ? "🌱 Correct!" : "Try again!";
+}
+
+// AGES 6-8
+
+let youngAnswer = 0;
+let olderAnswer = 0;
+
+function newYoung() {
+    let a = Math.floor(Math.random()*10)+1;
+    let b = Math.floor(Math.random()*10)+1;
+    let sub = Math.random() < .35;
+
+    youngAnswer = sub ? Math.max(a,b)-Math.min(a,b) : a+b;
+
+    $("youngQuestion").textContent = sub
+        ? `What is ${Math.max(a,b)} − ${Math.min(a,b)}?`
+        : `What is ${a} + ${b}?`;
+
+    $("youngAnswer").value = "";
+    $("youngFeedback").textContent = "";
+}
+
+function checkYoung() {
+    $("youngFeedback").textContent =
+        $("youngAnswer").value !== "" &&
+        Number($("youngAnswer").value) === youngAnswer
+        ? "🎉 Correct!"
+        : "Try again!";
+}
+
+let words = [
+    {q:"TAC",a:"CAT"},
+    {q:"GOD",a:"DOG"},
+    {q:"KOOB",a:"BOOK"},
+    {q:"HSIF",a:"FISH"},
+    {q:"ELPPA",a:"APPLE"}
+];
+
+function newWord() {
+    let w = words[Math.floor(Math.random()*words.length)];
+    wordAnswer = w.a;
+    $("wordPuzzle").textContent = w.q;
+    $("wordInput").value = "";
+    $("wordFeedback").textContent = "";
+}
+
+function checkWord() {
+    $("wordFeedback").textContent =
+        $("wordInput").value.trim().toUpperCase() === wordAnswer
+        ? "🎉 Excellent word building!"
+        : "Try again!";
+}
+
+function startMemory() {
+    let items = ["🍎","🐱","⭐","🌈","🍎","🐱","⭐","🌈"];
+    items.sort(() => Math.random()-.5);
+
+    memoryFirst = null;
+    memoryLock = false;
+    memoryMatches = 0;
+
+    $("memoryFeedback").textContent = "";
+
+    let board = $("ageMemory");
+    board.innerHTML = "";
+
+    items.forEach(item => {
+        let b = document.createElement("button");
+        b.textContent = "?";
+        b.dataset.item = item;
+        b.style.minHeight = "55px";
+
+        b.onclick = () => {
+            if(memoryLock || b.textContent !== "?") return;
+
+            b.textContent = item;
+
+            if(!memoryFirst) {
+                memoryFirst = b;
+                return;
+            }
+
+            if(memoryFirst.dataset.item === b.dataset.item) {
+                memoryMatches++;
+                memoryFirst = null;
+
+                if(memoryMatches === 4)
+                    $("memoryFeedback").textContent = "🏆 You won!";
+
+            } else {
+                memoryLock = true;
+                let old = memoryFirst;
+                memoryFirst = null;
+
+                setTimeout(() => {
+                    old.textContent = "?";
+                    b.textContent = "?";
+                    memoryLock = false;
+                }, 850);
+            }
+        };
+
+        board.appendChild(b);
+    });
+}
+
+// AGES 9-12
+
+function newOlder() {
+    let a = Math.floor(Math.random()*12)+2;
+    let b = Math.floor(Math.random()*10)+2;
+    let div = Math.random() < .3;
+
+    olderAnswer = div ? b : a*b;
+
+    $("olderQuestion").textContent = div
+        ? `What is ${a*b} ÷ ${a}?`
+        : `What is ${a} × ${b}?`;
+
+    $("olderAnswer").value = "";
+    $("olderFeedback").textContent = "";
+}
+
+function checkOlder() {
+    $("olderFeedback").textContent =
+        $("olderAnswer").value !== "" &&
+        Number($("olderAnswer").value) === olderAnswer
+        ? "🏆 Brilliant!"
+        : "Try again!";
+}
+
+function scienceCheck(x) {
+    $("scienceFeedback").textContent =
+        x === "Roots"
+        ? "🌱 Correct! Roots absorb water."
+        : "Try again! Think about the roots.";
+}
+
+function gkCheck(x) {
+    $("gkFeedback").textContent =
+        x === "Mars"
+        ? "🚀 Correct! Mars is the Red Planet."
+        : "Try again!";
+}
+
+function newAddition() {
+    let a = Math.floor(Math.random()*100)+1;
+    let b = Math.floor(Math.random()*100)+1;
+
+    additionAnswer = a+b;
+
+    $("additionQuestion").textContent = `What is ${a} + ${b}?`;
+    $("additionAnswer").value = "";
+    $("additionFeedback").textContent = "";
+}
+
+function checkAddition() {
+    $("additionFeedback").textContent =
+        $("additionAnswer").value !== "" &&
+        Number($("additionAnswer").value) === additionAnswer
+        ? "🎉 Correct!"
+        : "Try again!";
+}
+
+// INITIALIZE
+
+renderAlbums();
+renderEvents();
+
+</script>
+</body>
+</html>
